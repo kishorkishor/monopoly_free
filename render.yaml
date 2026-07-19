@@ -1,0 +1,15 @@
+# Render blueprint — deploys the game server as a free web service.
+# In the Render dashboard: New > Blueprint, point it at this repo.
+# After the first deploy, set CLIENT_ORIGIN to your Netlify site URL.
+
+services:
+  - type: web
+    name: monopoly-server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run start -w @monopoly/server
+    healthCheckPath: /health
+    envVars:
+      - key: CLIENT_ORIGIN
+        sync: false # set to https://<your-site>.netlify.app (comma-separate several)

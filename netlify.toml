@@ -1,0 +1,12 @@
+# Netlify config — deploys the client (static SPA).
+# Set the VITE_SERVER_URL environment variable in the Netlify UI to your
+# game server URL (e.g. https://your-app.onrender.com).
+
+[build]
+  command = "npm install && npm run build -w @monopoly/client"
+  publish = "packages/client/dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
